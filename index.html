@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mortgage Calculator</title>
+  <meta name="description" content="Estimate your monthly mortgage payment, total interest, and total loan cost.">
+  <meta name="theme-color" content="#1a56db">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <h1>Mortgage Calculator</h1>
+    <p class="subtitle">Estimate your monthly mortgage payment.</p>
+
+    <div class="field">
+      <label for="price">Home price ($)</label>
+      <input id="price" type="number" inputmode="decimal" min="0" step="1000" value="400000">
+    </div>
+
+    <div class="field">
+      <label for="down-payment">Down payment ($)</label>
+      <input id="down-payment" type="number" inputmode="decimal" min="0" step="1000" value="80000">
+      <p class="hint" id="down-payment-hint"></p>
+    </div>
+
+    <div class="field">
+      <label for="rate">Interest rate (%)</label>
+      <input id="rate" type="number" inputmode="decimal" min="0" step="0.01" value="6.5">
+    </div>
+
+    <div class="field">
+      <label for="years">Loan term</label>
+      <select id="years">
+        <option value="10">10 years</option>
+        <option value="15">15 years</option>
+        <option value="20">20 years</option>
+        <option value="25">25 years</option>
+        <option value="30" selected>30 years</option>
+      </select>
+    </div>
+
+    <fieldset>
+      <legend>Optional yearly extras</legend>
+      <div class="field">
+        <label for="tax">Property tax ($/year)</label>
+        <input id="tax" type="number" inputmode="decimal" min="0" placeholder="0">
+      </div>
+      <div class="field">
+        <label for="insurance">Homeowners insurance ($/year)</label>
+        <input id="insurance" type="number" inputmode="decimal" min="0" placeholder="0">
+      </div>
+    </fieldset>
+
+    <p id="error" role="alert"></p>
+
+    <section id="results" hidden>
+      <p class="label">Monthly principal &amp; interest</p>
+      <p class="payment" id="monthly-pi"></p>
+
+      <div id="extras-row" hidden>
+        <p>Tax + insurance: <span id="monthly-extras"></span>/mo</p>
+        <p class="total">Total monthly payment: <span id="monthly-total"></span></p>
+      </div>
+
+      <dl>
+        <div><dt>Loan amount</dt><dd id="loan-amount"></dd></div>
+        <div><dt>Total interest</dt><dd id="total-interest"></dd></div>
+        <div><dt>Total cost (principal + interest)</dt><dd id="total-cost"></dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <script src="calculator.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('sw.js');
+      });
+    }
+  </script>
+</body>
+</html>
